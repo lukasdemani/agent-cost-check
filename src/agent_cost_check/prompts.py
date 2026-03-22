@@ -7,6 +7,7 @@ _ITEM_SIZE_TOKENS = {
     ItemSize.large: "~10k tokens",
 }
 
+# recommendation_reason only appears on the recommended entry
 _SCHEMA_TEMPLATE = """
 {
   "approaches": [

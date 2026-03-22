@@ -33,6 +33,8 @@ def test_user_prompt_contains_all_profile_fields():
     assert "daily" in prompt
     assert "3-sentence summary" in prompt
     assert "50" in prompt  # labor_cost_per_hour
+    assert "20" in prompt  # items_per_run
+    assert "5" in prompt   # human_time_per_run_minutes
 
 
 def test_user_prompt_includes_exact_token_count_when_provided():
@@ -60,3 +62,11 @@ def test_retry_prompt_includes_profile_data():
     profile = sample_profile()
     prompt = build_retry_prompt(profile, token_count=None)
     assert "Summarize tickets" in prompt
+
+
+def test_retry_prompt_includes_retry_instruction():
+    profile = sample_profile()
+    prompt = build_retry_prompt(profile, token_count=None)
+    assert "Return ONLY" in prompt or "only JSON" in prompt.lower()
+    # Retry prompt must differ from user prompt
+    assert build_retry_prompt(profile, token_count=None) != build_user_prompt(profile, token_count=None)
