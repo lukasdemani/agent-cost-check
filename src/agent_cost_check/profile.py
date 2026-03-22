@@ -1,6 +1,6 @@
 from enum import Enum
-from typing import Optional
-from pydantic import BaseModel, model_validator
+from typing import Optional, Annotated
+from pydantic import BaseModel, Field, model_validator
 
 
 class TaskType(str, Enum):
@@ -34,14 +34,14 @@ class TaskProfile(BaseModel):
     task_name: str
     task_type: TaskType
     sample_input: Optional[str] = None
-    items_per_run: int
+    items_per_run: Annotated[int, Field(gt=0)]
     avg_item_size: Optional[ItemSize] = None
     decision_complexity: Complexity
     run_frequency: Frequency
-    events_per_month: Optional[int] = None
+    events_per_month: Optional[Annotated[int, Field(gt=0)]] = None
     expected_output: str
-    human_time_per_run_minutes: float
-    labor_cost_per_hour: float
+    human_time_per_run_minutes: Annotated[float, Field(gt=0)]
+    labor_cost_per_hour: Annotated[float, Field(gt=0)]
 
     @model_validator(mode="after")
     def check_token_estimation_source(self) -> "TaskProfile":

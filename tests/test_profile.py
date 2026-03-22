@@ -31,11 +31,11 @@ def test_valid_profile_with_sample_input():
     assert p.avg_item_size is None
 
 
-def test_sample_input_takes_precedence_over_avg_item_size():
-    # Both provided — no error, sample_input takes precedence
+def test_valid_profile_with_both_token_estimation_sources():
+    # Both fields provided — model stores both, precedence is handled downstream
     p = TaskProfile(**minimal_profile(sample_input="some text", avg_item_size=ItemSize.large))
     assert p.sample_input == "some text"
-    assert p.avg_item_size == ItemSize.large  # kept but ignored downstream
+    assert p.avg_item_size == ItemSize.large
 
 
 def test_missing_token_estimation_raises():
@@ -58,3 +58,23 @@ def test_labor_cost_required():
     del data["labor_cost_per_hour"]
     with pytest.raises(ValidationError):
         TaskProfile(**data)
+
+
+def test_items_per_run_must_be_positive():
+    with pytest.raises(ValidationError):
+        TaskProfile(**minimal_profile(items_per_run=0))
+
+
+def test_items_per_run_must_not_be_negative():
+    with pytest.raises(ValidationError):
+        TaskProfile(**minimal_profile(items_per_run=-5))
+
+
+def test_labor_cost_must_be_positive():
+    with pytest.raises(ValidationError):
+        TaskProfile(**minimal_profile(labor_cost_per_hour=0))
+
+
+def test_human_time_must_be_positive():
+    with pytest.raises(ValidationError):
+        TaskProfile(**minimal_profile(human_time_per_run_minutes=0))
