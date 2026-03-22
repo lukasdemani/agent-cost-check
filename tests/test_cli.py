@@ -34,6 +34,7 @@ def test_save_profile_to_yaml_creates_file(tmp_path):
     assert out.exists()
     loaded = yaml.safe_load(out.read_text())
     assert loaded["task_name"] == "Test task"
+    assert loaded["task_type"] == "data_processing"  # enum serialized as string value, not enum repr
 
 
 def test_save_profile_prompts_on_overwrite(tmp_path, mocker):
