@@ -18,6 +18,8 @@ Fill in a short profile of your task — what it is, how often it runs, how long
 | Script | ~$0.00 | ~1s | ⚠ Limited |
 | Manual | ~$28.00 | 5 min | ✗ Not scalable |
 
+*(Example output — your actual numbers will reflect the task you describe.)*
+
 Plus a monthly cost projection so you can see the numbers at scale.
 
 ## When to use it

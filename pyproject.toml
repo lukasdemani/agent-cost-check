@@ -1,10 +1,11 @@
 [build-system]
-requires = ["setuptools>=68", "setuptools-scm"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-cost-check"
 version = "0.1.0"
+description = "CLI tool that estimates whether building an AI agent is worth the cost"
 requires-python = ">=3.11"
 dependencies = [
     "anthropic>=0.40.0",
@@ -19,3 +20,6 @@ agent-cost-check = "agent_cost_check.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
