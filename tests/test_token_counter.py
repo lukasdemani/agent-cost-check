@@ -14,7 +14,9 @@ def test_calls_anthropic_token_counting_api(mocker):
     result = count_tokens("hello world")
 
     assert result == 42
-    mock_client.beta.messages.count_tokens.assert_called_once()
+    call_kwargs = mock_client.beta.messages.count_tokens.call_args.kwargs
+    assert call_kwargs["model"] == "claude-haiku-4-5-20251001"
+    assert "token-counting-2024-11-01" in call_kwargs.get("betas", [])
 
 
 def test_passes_text_as_user_message(mocker):
@@ -24,6 +26,5 @@ def test_passes_text_as_user_message(mocker):
 
     count_tokens("some text")
 
-    call_kwargs = mock_client.beta.messages.count_tokens.call_args
-    messages = call_kwargs.kwargs.get("messages") or call_kwargs.args[0]
-    assert any("some text" in str(m) for m in messages)
+    call_kwargs = mock_client.beta.messages.count_tokens.call_args.kwargs
+    assert call_kwargs["messages"] == [{"role": "user", "content": "some text"}]
