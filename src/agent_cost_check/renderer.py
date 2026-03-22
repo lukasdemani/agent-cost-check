@@ -5,8 +5,6 @@ from rich import box
 from agent_cost_check.profile import TaskProfile, Frequency
 from agent_cost_check.validator import EstimateResponse
 
-console = Console()
-
 _ICON_MAP = {
     ("AI Agent", False): "✗",
     ("Traditional script", False): "⚠",
@@ -45,6 +43,7 @@ def compute_monthly_projection(
 
 
 def render_report(profile: TaskProfile, estimate: EstimateResponse) -> None:
+    console = Console()
     console.print()
     console.rule(f"[bold]AGENT COST ESTIMATE — {profile.task_name}[/bold]")
     console.print()
