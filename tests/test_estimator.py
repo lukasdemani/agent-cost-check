@@ -1,6 +1,7 @@
 from unittest.mock import MagicMock
 from agent_cost_check.estimator import call_estimator
 from agent_cost_check.profile import TaskProfile, TaskType, ItemSize, Complexity, Frequency
+from agent_cost_check.prompts import system_prompt
 
 
 def sample_profile():
@@ -52,7 +53,7 @@ def test_uses_system_and_user_prompts(mocker):
     call_estimator(sample_profile(), token_count=42)
 
     call_kwargs = mock_client.messages.create.call_args.kwargs
-    assert "system" in call_kwargs
+    assert call_kwargs["system"] == system_prompt()
     assert len(call_kwargs["messages"]) == 1
     assert call_kwargs["messages"][0]["role"] == "user"
     # User prompt must include token count
